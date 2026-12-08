@@ -23,7 +23,7 @@ st.set_page_config(
 
 # Select a Gemini model available to your account.
 # Change this value if it is not available in AI Studio.
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 
 # ==========================================
