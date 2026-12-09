@@ -6,6 +6,7 @@ import tempfile
 import os
 import json
 import re
+import time
 
 from google import genai
 from google.genai import types
@@ -184,7 +185,7 @@ def process_audio(audio_bytes, mime_type, source_choice):
 
         import time
 
-    response = None
+        response = None
 
     for attempt in range(4):
         try:
