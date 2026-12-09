@@ -1,4 +1,3 @@
-
 import streamlit as st
 import asyncio
 import edge_tts
@@ -162,7 +161,7 @@ def process_audio(audio_bytes, mime_type, source_choice):
     6. Use standard Iranian Persian when translating into Persian.
     7. Preserve names and numbers.
     8. Do not invent words if the audio is unclear.
-    9. eturn the translated text in its native script.
+    9. Return the translated text in its native script.
     10. VERY IMPORTANT: Write Urdu ONLY in Urdu script (Nastaliq/Arabic letters like اردو).
     11. NEVER use Hindi or Devanagari letters (like हिंदी) anywhere in your answer.
     12. Write Persian ONLY in Persian script.
@@ -183,9 +182,8 @@ def process_audio(audio_bytes, mime_type, source_choice):
         mime_type=mime_type
     )
 
-        import time
-
-        response = None
+    # Try up to 4 times if Google is busy (503 error).
+    response = None
 
     for attempt in range(4):
         try:
@@ -202,7 +200,6 @@ def process_audio(audio_bytes, mime_type, source_choice):
             if attempt == 3 or "503" not in str(e):
                 raise
             time.sleep(3)
-        )
 
     response_text = response.text
 
