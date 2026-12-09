@@ -161,7 +161,10 @@ def process_audio(audio_bytes, mime_type, source_choice):
     6. Use standard Iranian Persian when translating into Persian.
     7. Preserve names and numbers.
     8. Do not invent words if the audio is unclear.
-    9. Return the translated text in its native script.
+    9. eturn the translated text in its native script.
+    10. VERY IMPORTANT: Write Urdu ONLY in Urdu script (Nastaliq/Arabic letters like اردو).
+    11. NEVER use Hindi or Devanagari letters (like हिंदी) anywhere in your answer.
+    12. Write Persian ONLY in Persian script.
 
     Return ONLY valid JSON in this format:
 
