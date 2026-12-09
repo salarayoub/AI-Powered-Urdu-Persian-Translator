@@ -182,18 +182,25 @@ def process_audio(audio_bytes, mime_type, source_choice):
         mime_type=mime_type
     )
 
-    response = client.models.generate_content(
+        import time
 
-        model=GEMINI_MODEL,
+    response = None
 
-        contents=[
-            prompt,
-            audio_part
-        ],
-
-        config=types.GenerateContentConfig(
-            temperature=0.1,
-            response_mime_type="application/json"
+    for attempt in range(4):
+        try:
+            response = client.models.generate_content(
+                model=GEMINI_MODEL,
+                contents=[prompt, audio_part],
+                config=types.GenerateContentConfig(
+                    temperature=0.1,
+                    response_mime_type="application/json"
+                )
+            )
+            break
+        except Exception as e:
+            if attempt == 3 or "503" not in str(e):
+                raise
+            time.sleep(3)
         )
 
     )
