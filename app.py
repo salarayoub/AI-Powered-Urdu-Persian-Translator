@@ -203,8 +203,6 @@ def process_audio(audio_bytes, mime_type, source_choice):
             time.sleep(3)
         )
 
-    )
-
     response_text = response.text
 
     if not response_text:
